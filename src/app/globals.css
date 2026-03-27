@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --background: #120e0c;
+  --background-glow: rgba(245, 158, 11, 0.2);
+  --foreground: #f6eadb;
+  --muted: #d3b58c;
+  --surface: rgba(25, 18, 14, 0.76);
+  --surface-strong: rgba(40, 28, 20, 0.88);
+  --border: rgba(255, 201, 128, 0.2);
+  --accent: #f59e0b;
+  --accent-soft: #ffd48f;
+  --accent-deep: #a16207;
+  --success: #34d399;
+  --warning: #fb7185;
+  --shadow: rgba(0, 0, 0, 0.35);
+  --font-sans: "Avenir Next", "Helvetica Neue", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(255, 206, 120, 0.22), transparent 28%),
+    radial-gradient(circle at top right, rgba(255, 142, 61, 0.18), transparent 24%),
+    linear-gradient(180deg, #18100d 0%, #120e0c 46%, #090705 100%);
+}
+
+body {
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  background: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.014) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at center, black, transparent 84%);
+}
+
+button,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.35);
+  color: #fff7ed;
+}
